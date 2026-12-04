@@ -4,6 +4,12 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Removed
+
+- Removed the bundled Tamanegi Kaisho Geki font from future distributions.
+  The E-paper splash now prefers the system Noto Sans CJK font already
+  installed by the optional E-paper dependency stage.
+
 ### Added
 
 - Optional compact field overview with explicit freshness, current/requested mode,

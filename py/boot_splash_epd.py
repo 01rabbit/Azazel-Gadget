@@ -8,7 +8,6 @@ from typing import Optional, List, Tuple
 # === Config / Constants ===
 ASSET_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 TITLE_FONT_CANDIDATES = [
-    os.path.join(ASSET_ROOT, "fonts", "Tamanegi_kaisyo_geki_v7.ttf"),
     "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
     "/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
