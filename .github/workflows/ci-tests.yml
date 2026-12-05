@@ -51,7 +51,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Stardos pair in the source export
+      - name: Verify font delivery in the source export
         run: |
           export_dir="$(mktemp -d)"
           git archive HEAD | tar -x -C "$export_dir"

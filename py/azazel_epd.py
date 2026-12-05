@@ -94,17 +94,10 @@ def check_icon_files(icon_dir: Path) -> None:
         sys.exit(1)
 
 
-def load_font(size: int, font_name: str = "stardos") -> ImageFont.FreeTypeFont:
-    """Load font. Use 'icbm' for icbmss20.ttf or 'stardos' for StardosStencilBold-9mzn.ttf."""
-    # Get project root (parent of py/)
-    script_dir = Path(__file__).parent
-    asset_root = script_dir.parent
-    
-    if font_name == "icbm":
-        font_path = asset_root / "fonts" / "icbmss20.ttf"
-    else:  # stardos
-        font_path = asset_root / "fonts" / "StardosStencilBold-9mzn.ttf"
-    
+def load_font(size: int) -> ImageFont.FreeTypeFont:
+    """Load the bundled Stardos Stencil font at the requested size."""
+    font_path = Path(__file__).parent.parent / "fonts" / "StardosStencilBold-9mzn.ttf"
+
     if font_path.exists():
         try:
             return ImageFont.truetype(str(font_path), size)
@@ -119,7 +112,6 @@ def load_font(size: int, font_name: str = "stardos") -> ImageFont.FreeTypeFont:
 def fit_text_single_line(
     draw: ImageDraw.ImageDraw,
     text: str,
-    font_name: str,
     max_size: int,
     min_size: int,
     max_width: int,
@@ -133,12 +125,12 @@ def fit_text_single_line(
         raw = "-"
 
     for size in range(max_size, min_size - 1, -1):
-        font = load_font(size, font_name)
+        font = load_font(size)
         bbox = draw.textbbox((0, 0), raw, font=font)
         if (bbox[2] - bbox[0]) <= max_width:
             return raw, font
 
-    font = load_font(min_size, font_name)
+    font = load_font(min_size)
     trimmed = raw
     suffix = "..."
     while len(trimmed) > 1:
@@ -181,7 +173,6 @@ def truncate_to_width(
 def fit_text_two_lines(
     draw: ImageDraw.ImageDraw,
     text: str,
-    font_name: str,
     max_size: int,
     min_size: int,
     max_width: int,
@@ -198,7 +189,7 @@ def fit_text_two_lines(
     words = raw.split(" ")
 
     for size in range(max_size, min_size - 1, -1):
-        font = load_font(size, font_name)
+        font = load_font(size)
         best = None
         best_width = None
 
@@ -238,7 +229,7 @@ def fit_text_two_lines(
         if best is not None:
             return best
 
-    font = load_font(min_size, font_name)
+    font = load_font(min_size)
     if len(words) >= 2:
         split_idx = max(1, len(words) // 2)
         line1 = " ".join(words[:split_idx]).strip()
@@ -389,9 +380,8 @@ def render_normal(
     
     # Load fonts
     # Top area is 2 lines: mode (upper) + SSID (lower), as in previous layout.
-    font_mode = load_font(20, "icbm")
-    font_ssid = load_font(15, "stardos")
-    font_evidence = load_font(20, "icbm")  # Evidence (State/Suspicion) - 20pt (icbmss20, bottom)
+    font_ssid = load_font(15)
+    font_evidence = load_font(18)  # Preserve room for descenders on the last row.
     
     # Select Wi-Fi icon based on signal strength (dBm)
     # dBm scale: closer to 0 = stronger, closer to -100 = weaker
@@ -419,6 +409,9 @@ def render_normal(
     mode_text = (mode_label or "SHIELD").strip().upper()
     if len(mode_text) > 12:
         mode_text = mode_text[:12]
+    mode_text, font_mode = fit_text_single_line(
+        draw_black, mode_text, max_size=20, min_size=12, max_width=EPD_WIDTH - ssid_x - 2
+    )
     mode_y = 8
     draw_black.text((ssid_x, mode_y), mode_text, fill=0, font=font_mode)  # 0=black
 
@@ -455,7 +448,7 @@ def render_warning(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     Render WARNING state:
     - Black background
     - Warning icons on left and right (RED, 30pt size)
-    - "WARNING" text (center, 30pt, red)
+    - "WARNING" text (center, 33pt, red)
     - Horizontal line dividing screen in half (RED)
     - Bottom half: fixed 2-line text (white)
       - Line1: "CAUTION"
@@ -468,10 +461,10 @@ def render_warning(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     draw_black = ImageDraw.Draw(black_img)
     draw_red = ImageDraw.Draw(red_img)
     
-    # Load fonts - icbmss20 for WARNING state
-    font_warning = load_font(35, "icbm")  # WARNING
+    # Load fonts for WARNING state
+    font_warning = load_font(33)  # WARNING
     # Bottom evidence lines match NORMAL state's State/Suspicion typography.
-    font_evidence = load_font(20, "icbm")
+    font_evidence = load_font(18)
     msg_max_width = EPD_WIDTH - 26
     
     # Load warning icon and convert to 1-bit for RED layer (35pt size)
@@ -511,7 +504,6 @@ def render_warning(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     reason_text, font_reason = fit_text_single_line(
         draw_black,
         reason_raw,
-        "icbm",
         max_size=20,
         min_size=12,
         max_width=msg_max_width,
@@ -548,8 +540,8 @@ def render_danger(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     draw_black = ImageDraw.Draw(black_img)
     draw_red = ImageDraw.Draw(red_img)
     
-    # Load fonts - icbmss20 for DANGER state
-    font_danger = load_font(35, "icbm")
+    # Load fonts for DANGER state
+    font_danger = load_font(35)
     # Message font is adaptive; SURICATA ALERT is forced to 2-line to avoid clipping.
     msg_max_width = EPD_WIDTH - 26
     
@@ -589,12 +581,11 @@ def render_danger(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
         fixed = suricata_alert_lines(msg)
         if fixed is not None:
             line1, line2 = fixed
-            font_message = load_font(22, "icbm")
+            font_message = load_font(22)
         else:
             line1, line2, font_message = fit_text_two_lines(
                 draw_black,
                 msg,
-                "icbm",
                 max_size=22,
                 min_size=12,
                 max_width=msg_max_width,
@@ -614,7 +605,7 @@ def render_danger(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
         draw_black.text((x2, y2), line2, fill=255, font=font_message)  # 255=white
     else:
         msg_text, font_message = fit_text_single_line(
-            draw_black, msg, "icbm", max_size=25, min_size=14, max_width=msg_max_width
+            draw_black, msg, max_size=25, min_size=14, max_width=msg_max_width
         )
         msg_bbox = draw_black.textbbox((0, 0), msg_text, font=font_message)
         msg_width = msg_bbox[2] - msg_bbox[0]
@@ -630,9 +621,9 @@ def render_stale(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     """
     Render STALE state:
     - White background
-    - "STALE" text in upper half (black, icbmss20, 35pt)
+    - "STALE" text in upper half (black, 35pt)
     - Horizontal line dividing screen in half
-    - "NO UPDATE" and "CHECK WEB PORTAL" in lower half (black, icbmss20, 20pt, 2 lines)
+    - "NO UPDATE" and "CHECK WEB PORTAL" in lower half (black, 20pt, 2 lines)
     """
     # Create layers
     black_img = Image.new('1', (EPD_WIDTH, EPD_HEIGHT), 255)  # White background
@@ -640,9 +631,9 @@ def render_stale(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     
     draw_black = ImageDraw.Draw(black_img)
     
-    # Load fonts - icbmss20 for STALE state
-    font_stale = load_font(35, "icbm")    # STALE
-    font_message = load_font(20, "icbm")  # Messages
+    # Load fonts for STALE state
+    font_stale = load_font(35)    # STALE
+    font_message = load_font(20)  # Messages
     
     # Draw "STALE" text in upper half (black, centered)
     stale_bbox = draw_black.textbbox((0, 0), "STALE", font=font_stale)

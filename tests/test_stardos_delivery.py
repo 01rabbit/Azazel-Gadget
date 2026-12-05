@@ -4,7 +4,8 @@ import hashlib
 from pathlib import Path
 import unittest
 
-FONTS = Path(__file__).resolve().parents[1] / "fonts"
+ROOT = Path(__file__).resolve().parents[1]
+FONTS = ROOT / "fonts"
 
 
 class StardosDeliveryTest(unittest.TestCase):
@@ -17,6 +18,20 @@ class StardosDeliveryTest(unittest.TestCase):
             with self.subTest(name=name):
                 actual = hashlib.sha256((FONTS / name).read_bytes()).hexdigest()
                 self.assertEqual(actual, sha256)
+
+
+    def test_source_export_excludes_retired_fonts(self):
+        retired_by_size = {
+            16_684: "8e73f126b732e668173131d0da0fe337012521caba58b931ccdf863b1abb9fe6",
+            2_877_828: "b7c15d9483244c3044bb442dc3730fb16c69c10233b53261977f6de3865a2c0b",
+        }
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.relative_to(ROOT).parts:
+                continue
+            retired = retired_by_size.get(path.stat().st_size)
+            if retired:
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                self.assertNotEqual(digest, retired, f"Retired font at {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
