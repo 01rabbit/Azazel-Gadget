@@ -15,6 +15,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Use an original AZ-02 Azazel-Gadget wordmark on the repository and site.
+
 - Replaced the six inherited e-paper glyphs with original, reproducible graphics.
   The existing Wi-Fi and alert states use the same asset paths.
 

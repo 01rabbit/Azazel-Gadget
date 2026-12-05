@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+  <title id="title">AZ-02 Azazel-Gadget — Personal Tactical Defense Gateway</title>
+  <rect width="960" height="360" rx="12" fill="#101923"/>
+  <path d="M56 105h848" stroke="#83bcf0" stroke-width="4"/>
+  <g fill="#f3f7fa" font-family="sans-serif">
+    <text x="60" y="81" font-size="32" letter-spacing="4">AZ-02</text>
+    <text x="56" y="208" font-size="84" font-weight="700">Azazel-Gadget</text>
+    <text x="60" y="277" font-size="39">Personal Tactical Defense Gateway</text>
+  </g>
+</svg>
