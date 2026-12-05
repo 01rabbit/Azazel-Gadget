@@ -8,6 +8,7 @@ on:
     paths:
       - "py/**"
       - "tests/**"
+      - "fonts/**"
       - ".github/workflows/ci-tests.yml"
 
 permissions:
@@ -44,6 +45,17 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+
+  source-archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify Stardos pair in the source export
+        run: |
+          export_dir="$(mktemp -d)"
+          git archive HEAD | tar -x -C "$export_dir"
+          python3 "$export_dir/tests/test_stardos_delivery.py"
 
   readme-guard:
     runs-on: ubuntu-latest
