@@ -380,7 +380,6 @@ def render_normal(
     
     # Load fonts
     # Top area is 2 lines: mode (upper) + SSID (lower), as in previous layout.
-    font_ssid = load_font(15)
     font_evidence = load_font(18)  # Preserve room for descenders on the last row.
     
     # Select Wi-Fi icon based on signal strength (dBm)
@@ -409,8 +408,12 @@ def render_normal(
     mode_text = (mode_label or "SHIELD").strip().upper()
     if len(mode_text) > 12:
         mode_text = mode_text[:12]
+    label_width = EPD_WIDTH - ssid_x - 2
     mode_text, font_mode = fit_text_single_line(
-        draw_black, mode_text, max_size=20, min_size=12, max_width=EPD_WIDTH - ssid_x - 2
+        draw_black, mode_text, max_size=20, min_size=12, max_width=label_width
+    )
+    ssid, font_ssid = fit_text_single_line(
+        draw_black, ssid, max_size=15, min_size=12, max_width=label_width
     )
     mode_y = 8
     draw_black.text((ssid_x, mode_y), mode_text, fill=0, font=font_mode)  # 0=black
