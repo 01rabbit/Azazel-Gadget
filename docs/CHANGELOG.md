@@ -12,6 +12,8 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Included the original SIL Open Font License and copyright notice alongside the bundled Stardos Stencil Bold font.
+
 - Optional compact field overview with explicit freshness, current/requested mode,
   configuration-versus-connectivity distinctions and bounded priority events.
   Existing mode request acknowledgement is now described as accepted until state

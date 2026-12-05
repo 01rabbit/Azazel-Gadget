@@ -60,6 +60,21 @@ gh release create vX.Y.Z \
   --notes-file docs/RELEASE_NOTES_vX.Y.Z.md
 ```
 
+## Verify Stardos Stencil delivery
+
+The e-paper status renderer `py/azazel_epd.py` loads Stardos from `fonts/`
+in the same source tree. Gadget's installer registers the service and launchers
+and leaves that font in place. The standard release ships the GitHub-generated
+source archives with `fonts/StardosStencilBold-9mzn.ttf` and
+`fonts/StardosStencil-OFL.txt` side by side. The Pages workflow uploads only
+`docs/`.
+
+CI checks the exact bytes in a Git source export. For a new release, download
+and unpack the tagged GitHub source archive and run
+`python3 tests/test_stardos_delivery.py` in the extracted source tree. Record
+the release commit, the archive URL and SHA-256, and the result. Historical
+archives remain subject to separate review.
+
 ## Post-release checks
 
 - Verify release URL and artifact visibility on GitHub.
