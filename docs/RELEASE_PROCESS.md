@@ -66,10 +66,12 @@ The e-paper status renderer `py/azazel_epd.py` loads Stardos from `fonts/`
 in the same source tree. Gadget's installer registers the service and launchers
 and leaves that font in place. The standard release ships the GitHub-generated
 source archives with `fonts/StardosStencilBold-9mzn.ttf` and
-`fonts/StardosStencil-OFL.txt` side by side. The Pages workflow uploads only
-`docs/`.
+`fonts/StardosStencil-OFL.txt` side by side. The bundled pair matches the [original Stardos v1.000 source and
+OFL](https://github.com/google/fonts/tree/90abd17b4f97671435798b6147b698aa9087612f/ofl/stardosstencil).
+The Pages workflow uploads only `docs/`.
 
-CI checks the exact bytes in a Git source export. For a new release, download
+CI checks the exact Stardos bytes in a Git source export and rejects the
+retired ICBM and Tamanegi bytes at any path. For a new release, download
 and unpack the tagged GitHub source archive and run
 `python3 tests/test_stardos_delivery.py` in the extracted source tree. Record
 the release commit, the archive URL and SHA-256, and the result. Historical
