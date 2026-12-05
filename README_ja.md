@@ -102,17 +102,19 @@ Azazel-Gadget が主張しないこと:
 
 ## Operating Modes
 
+電子ペーパーのプレビューは合成データによるソフトウェア描画です。
+
 | Mode | 挙動 | EPD サンプル |
 |---|---|---|
-| `portal` | 保護対象 `usb0` クライアント向け NAT/ゲートウェイ挙動。デコイ公開は無効。 | ![Portal mode EPD sample](images/portal_composite.png) |
-| `shield`（既定） | 既定の防御姿勢。`wlan0` からの inbound を遮断しつつ、保護側の outbound を維持。 | ![Shield mode EPD sample](images/shield_composite.png) |
-| `scapegoat` | OpenCanary の許可ポートのみ公開。Canary は `az_canary` ネームスペースで隔離し、保護側と分離。 | ![Scapegoat mode EPD sample](images/scapegoat_composite.png) |
+| `portal` | 保護対象 `usb0` クライアント向け NAT/ゲートウェイ挙動。デコイ公開は無効。 | ![Portal mode software preview](docs/images/epd-previews/portal-software-preview.png) |
+| `shield`（既定） | 既定の防御姿勢。`wlan0` からの inbound を遮断しつつ、保護側の outbound を維持。 | ![Shield mode software preview](docs/images/epd-previews/shield-software-preview.png) |
+| `scapegoat` | OpenCanary の許可ポートのみ公開。Canary は `az_canary` ネームスペースで隔離し、保護側と分離。 | ![Scapegoat mode software preview](docs/images/epd-previews/scapegoat-software-preview.png) |
 
 警告表示（モードではない）:
 
 | 表示 | トリガー | EPD サンプル |
 |---|---|---|
-| `WARNING` | 監視パイプラインが警告条件を検知。 | ![Warning EPD sample](images/warning_composite.png) |
+| `WARNING` | 監視パイプラインが警告条件を検知。 | ![Warning software preview](docs/images/epd-previews/warning-software-preview.png) |
 
 ## デモプロファイル
 
@@ -135,13 +137,9 @@ Azazel-Gadget が主張しないこと:
 
 | Azazel-Gadget Shield | Azazel-Gadget Dock |
 |---|---|
-| Raspberry Pi Zero 2 W 実装<br>![Azazel-Gadget Shield](images/Azazel-Gadget_Portable.png) | Raspberry Pi 3/4/4B 実装<br>![Azazel-Gadget Dock](images/Azazel-Gadget_Shield.png) |
+| Raspberry Pi Zero 2 W 実装 | Raspberry Pi 3/4/4B 実装 |
 
 ## インターフェース
-
-| Web UI | Unified TUI |
-|---|---|
-| [![Azazel-Gadget Web UI screenshot](images/WebUI.png)](images/WebUI.png) | [![Azazel-Gadget unified TUI screenshot](images/TUI.png)](images/TUI.png) |
 
 - Web UI バックエンドとダッシュボード: `azazel_web/`
 - 統合 TUI モニタ/メニュー: `py/azazel_gadget/cli_unified.py`

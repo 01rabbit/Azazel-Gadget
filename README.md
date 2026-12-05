@@ -102,17 +102,19 @@ Azazel-Gadget does not claim:
 
 ## Operating Modes
 
+E-paper software previews use synthetic data.
+
 | Mode | Behavior | EPD Sample |
 |---|---|---|
-| `portal` | NAT/gateway behavior for protected `usb0` clients via upstream network. Deception exposure is off. | ![Portal mode EPD sample](images/portal_composite.png) |
-| `shield` (default) | Default defensive posture. Inbound traffic from `wlan0` is dropped while protected client outbound path is preserved. | ![Shield mode EPD sample](images/shield_composite.png) |
-| `scapegoat` | Only allowlisted OpenCanary ports are exposed. Canary runs in isolated namespace (`az_canary`) and is separated from protected client side. | ![Scapegoat mode EPD sample](images/scapegoat_composite.png) |
+| `portal` | NAT/gateway behavior for protected `usb0` clients via upstream network. Deception exposure is off. | ![Portal mode software preview](docs/images/epd-previews/portal-software-preview.png) |
+| `shield` (default) | Default defensive posture. Inbound traffic from `wlan0` is dropped while protected client outbound path is preserved. | ![Shield mode software preview](docs/images/epd-previews/shield-software-preview.png) |
+| `scapegoat` | Only allowlisted OpenCanary ports are exposed. Canary runs in isolated namespace (`az_canary`) and is separated from protected client side. | ![Scapegoat mode software preview](docs/images/epd-previews/scapegoat-software-preview.png) |
 
 Warning display (not a mode):
 
 | Display | Trigger | EPD Sample |
 |---|---|---|
-| `WARNING` | Alert conditions detected by monitoring pipeline. | ![Warning EPD sample](images/warning_composite.png) |
+| `WARNING` | Alert conditions detected by monitoring pipeline. | ![Warning software preview](docs/images/epd-previews/warning-software-preview.png) |
 
 ## Demo Profile
 
@@ -135,13 +137,9 @@ Project name and implementation names are intentionally separated:
 
 | Azazel-Gadget Shield | Azazel-Gadget Dock |
 |---|---|
-| Raspberry Pi Zero 2 W implementation<br>![Azazel-Gadget Shield](images/Azazel-Gadget_Portable.png) | Raspberry Pi 3/4/4B implementation<br>![Azazel-Gadget Dock](images/Azazel-Gadget_Shield.png) |
+| Raspberry Pi Zero 2 W implementation | Raspberry Pi 3/4/4B implementation |
 
 ## Interfaces
-
-| Web UI | Unified TUI |
-|---|---|
-| [![Azazel-Gadget Web UI screenshot](images/WebUI.png)](images/WebUI.png) | [![Azazel-Gadget unified TUI screenshot](images/TUI.png)](images/TUI.png) |
 
 - Web UI backend and dashboard: `azazel_web/`
 - Unified TUI monitor/menu: `py/azazel_gadget/cli_unified.py`

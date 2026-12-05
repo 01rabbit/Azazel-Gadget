@@ -64,6 +64,7 @@ jobs:
           python3 "$export_dir/tests/test_stardos_delivery.py"
           python3 "$export_dir/tools/rebuild_epd_icons.py" --check
           python3 "$export_dir/tests/test_forward_branding.py"
+          python3 "$export_dir/tests/test_preview_delivery.py"
 
   readme-guard:
     runs-on: ubuntu-latest
