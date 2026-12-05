@@ -6,11 +6,16 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Removed
 
+- Removed the inherited ICBM font from future source deliveries. Existing
+  e-paper status and alert labels now use the bundled Stardos Stencil Bold.
+
 - Removed the bundled Tamanegi Kaisho Geki font from future distributions.
   The E-paper splash now prefers the system Noto Sans CJK font already
   installed by the optional E-paper dependency stage.
 
 ### Changed
+
+- Use an original AZ-02 Azazel-Gadget wordmark on the repository and site.
 
 - Replaced the six inherited e-paper glyphs with original, reproducible graphics.
   The existing Wi-Fi and alert states use the same asset paths.

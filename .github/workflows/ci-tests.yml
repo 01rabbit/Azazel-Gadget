@@ -9,6 +9,7 @@ on:
       - "py/**"
       - "tests/**"
       - "fonts/**"
+      - "docs/branding/**"
       - "docs/images/**"
       - "docs/presentation/images/**"
       - "images/**"
@@ -46,7 +47,7 @@ jobs:
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r requirements.txt
+          python -m pip install -r requirements.txt Pillow==13.0.0
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
@@ -56,12 +57,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Verify Stardos pair in the source export
+      - name: Verify font delivery in the source export
         run: |
           export_dir="$(mktemp -d)"
           git archive HEAD | tar -x -C "$export_dir"
           python3 "$export_dir/tests/test_stardos_delivery.py"
           python3 "$export_dir/tools/rebuild_epd_icons.py" --check
+          python3 "$export_dir/tests/test_forward_branding.py"
           python3 "$export_dir/tests/test_preview_delivery.py"
 
   readme-guard:

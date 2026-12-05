@@ -2,9 +2,9 @@
 
 These images are software renderings of synthetic input. They show an example
 Wi-Fi name, a fixed signal value and an invented alert, using the current
-forward [renderer candidate](https://github.com/01rabbit/Azazel-Gadget/tree/12e6e248a2eace8c4efd3ad8292669673a230845).
+merged [renderer](https://github.com/01rabbit/Azazel-Gadget/tree/8b2f8f80ea95d1555e15fdc4e4c926407032e020).
 The candidate uses [original reproducible glyphs](https://github.com/01rabbit/Azazel-Gadget/pull/29)
-and the [Stardos font and OFL pair](https://github.com/01rabbit/Azazel-Gadget/blob/12e6e248a2eace8c4efd3ad8292669673a230845/fonts/StardosStencil-OFL.txt).
+and the [Stardos font and OFL pair](https://github.com/01rabbit/Azazel-Gadget/blob/8b2f8f80ea95d1555e15fdc4e4c926407032e020/fonts/StardosStencil-OFL.txt).
 The images show the software output. Physical e-paper readback remains separate.
 
 To regenerate, check out that exact renderer revision. From the documentation
