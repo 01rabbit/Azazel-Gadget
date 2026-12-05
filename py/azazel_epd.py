@@ -536,7 +536,7 @@ def render_danger(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     """
     Render DANGER state:
     - Black background
-    - Warning icons on left and right (RED, 35pt size)
+    - Danger icons on left and right (RED, 40px size)
     - "DANGER" text (center, 35pt, red)
     - Horizontal line dividing screen in half (RED)
     - Message (bottom half, white)
@@ -553,20 +553,20 @@ def render_danger(msg: str, icon_dir: Path) -> Tuple[Image.Image, Image.Image]:
     # Message font is adaptive; SURICATA ALERT is forced to 2-line to avoid clipping.
     msg_max_width = EPD_WIDTH - 26
     
-    # Load warning icon
-    warning_icon_path = icon_dir / ICON_WARNING
-    warning_icon = load_icon_with_transparency(warning_icon_path, max_size=40)
-    warning_icon_1bit = convert_to_1bit(warning_icon, invert=False)
-    warning_icon_white = convert_to_1bit(warning_icon, invert=True)
+    # Load danger icon
+    danger_icon_path = icon_dir / ICON_DANGER
+    danger_icon = load_icon_with_transparency(danger_icon_path, max_size=40)
+    danger_icon_1bit = convert_to_1bit(danger_icon, invert=False)
+    danger_icon_white = convert_to_1bit(danger_icon, invert=True)
     
-    # Place warning icons in RED and knock out black below.
+    # Place danger icons in RED and knock out black below.
     icon_left_x = 10
     icon_right_x = EPD_WIDTH - 50  # 10px margin + 40px icon
     icon_y = 15
-    black_img.paste(warning_icon_white, (icon_left_x, icon_y))
-    black_img.paste(warning_icon_white, (icon_right_x, icon_y))
-    red_img.paste(warning_icon_1bit, (icon_left_x, icon_y))
-    red_img.paste(warning_icon_1bit, (icon_right_x, icon_y))
+    black_img.paste(danger_icon_white, (icon_left_x, icon_y))
+    black_img.paste(danger_icon_white, (icon_right_x, icon_y))
+    red_img.paste(danger_icon_1bit, (icon_left_x, icon_y))
+    red_img.paste(danger_icon_1bit, (icon_right_x, icon_y))
     
     # Draw "DANGER" text in red (center, top half, 35pt)
     danger_bbox = draw_red.textbbox((0, 0), "DANGER", font=font_danger)
