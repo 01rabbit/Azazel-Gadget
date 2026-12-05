@@ -9,6 +9,9 @@ on:
       - "py/**"
       - "tests/**"
       - "fonts/**"
+      - "docs/images/**"
+      - "docs/presentation/images/**"
+      - "images/**"
       - "icons/epd/**"
       - "tools/rebuild_epd_icons.py"
       - ".github/workflows/ci-tests.yml"
@@ -59,6 +62,7 @@ jobs:
           git archive HEAD | tar -x -C "$export_dir"
           python3 "$export_dir/tests/test_stardos_delivery.py"
           python3 "$export_dir/tools/rebuild_epd_icons.py" --check
+          python3 "$export_dir/tests/test_preview_delivery.py"
 
   readme-guard:
     runs-on: ubuntu-latest

@@ -15,6 +15,11 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Replaced the six inherited e-paper glyphs with original, reproducible graphics.
   The existing Wi-Fi and alert states use the same asset paths.
 
+### Changed
+
+- Use synthetic e-paper software previews in documentation. Retired hardware
+  photos and interface screenshots remain in the historical record.
+
 ### Added
 
 - Included the original SIL Open Font License and copyright notice alongside the bundled Stardos Stencil Bold font.
