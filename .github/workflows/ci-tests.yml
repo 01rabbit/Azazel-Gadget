@@ -9,6 +9,8 @@ on:
       - "py/**"
       - "tests/**"
       - "fonts/**"
+      - "icons/epd/**"
+      - "tools/rebuild_epd_icons.py"
       - ".github/workflows/ci-tests.yml"
 
 permissions:
@@ -56,6 +58,7 @@ jobs:
           export_dir="$(mktemp -d)"
           git archive HEAD | tar -x -C "$export_dir"
           python3 "$export_dir/tests/test_stardos_delivery.py"
+          python3 "$export_dir/tools/rebuild_epd_icons.py" --check
 
   readme-guard:
     runs-on: ubuntu-latest

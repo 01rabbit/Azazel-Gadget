@@ -77,6 +77,17 @@ and unpack the tagged GitHub source archive and run
 the release commit, the archive URL and SHA-256, and the result. Historical
 archives remain subject to separate review.
 
+## Verify e-paper glyph delivery
+
+The six PNGs under `icons/epd/` are original graphics created for Gadget from
+geometric pixel masks. The [generator](../tools/rebuild_epd_icons.py) is the
+editable source and uses only the Python standard library. The generator and
+its outputs use the repository's [MIT license](../LICENSE).
+
+Run `python3 tools/rebuild_epd_icons.py --check` from the unpacked release
+archive. CI uses this command on a Git source export to verify the new PNG
+bytes and reject the exact retired bytes at any path.
+
 ## Post-release checks
 
 - Verify release URL and artifact visibility on GitHub.

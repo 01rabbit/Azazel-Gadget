@@ -13,6 +13,11 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   The E-paper splash now prefers the system Noto Sans CJK font already
   installed by the optional E-paper dependency stage.
 
+### Changed
+
+- Replaced the six inherited e-paper glyphs with original, reproducible graphics.
+  The existing Wi-Fi and alert states use the same asset paths.
+
 ### Added
 
 - Included the original SIL Open Font License and copyright notice alongside the bundled Stardos Stencil Bold font.
